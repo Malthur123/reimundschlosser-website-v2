@@ -22,12 +22,12 @@ The site opens at http://localhost:8080. `npm run build` writes the finished sit
 
 The blog editor at `/admin` signs in with your GitHub account. This replaces the old Netlify Identity + Git Gateway login (Git Gateway is deprecated by Netlify). It needs a one-time setup:
 
-1. **Create a GitHub OAuth app.** On GitHub: Settings → Developer settings → OAuth Apps → New OAuth App.
+1. **Create a GitHub OAuth app.** On GitHub: Settings → Developer settings → OAuth Apps → New OAuth App (direct link: https://github.com/settings/developers).
    - Application name: `reimundschlosser.com CMS`
    - Homepage URL: `https://reimundschlosser.com`
    - Authorization callback URL: `https://api.netlify.com/auth/done`
    - Click *Register application*, then *Generate a new client secret*. Keep the Client ID and the secret open.
-2. **Add it to Netlify.** In the Netlify project: Project configuration → Access & security → OAuth → Authentication providers → *Install provider* → GitHub. Paste the Client ID and the secret, and save.
+2. **Add it to Netlify.** In the Netlify project: Project configuration → Security → OAuth (direct link: https://app.netlify.com/projects/reimundschlosserv2/configuration/security#oauth). Under *Authentication providers*, click *Install provider* → GitHub. Paste the Client ID and the secret, and save.
 3. **Sign in.** Go to `https://reimundschlosser.com/admin/` and click *Login with GitHub*.
 
 Once this works, Netlify Identity and Git Gateway can be switched off in the Netlify project settings.

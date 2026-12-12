@@ -11,7 +11,7 @@ Reimund Schlosser's personal website: a professional portfolio and blog, not a p
 ## Tech stack
 
 - **Eleventy 3** (`.eleventy.js`, CommonJS) builds `src/` into `_site/`. Node 24 on Netlify (`netlify.toml`), Node 22+ locally.
-- **Decap CMS 3** at `/admin` for blog posts. Login is **"Sign in with GitHub"** through Netlify's OAuth provider (`backend: github` in `src/admin/config.yml`). Git Gateway and Netlify Identity are no longer used. Setup steps are in `README.md`.
+- **Decap CMS 3** at `/admin` for blog posts. Login is **"Sign in with GitHub"** through Netlify's OAuth provider (`backend: github` in `src/admin/config.yml`; Netlify: Project configuration → Security → OAuth). Git Gateway and Netlify Identity are no longer used. Setup steps are in `README.md`.
 - **Netlify:** hosting, builds, deploy previews, Netlify Forms for the contact form (`data-netlify="true"` plus honeypot, sends to hey@reimundschlosser.com).
 - **Self-hosted assets, no CDNs:** fonts (Geist, Geist Mono, Instrument Serif via `@fontsource`) and jsVectorMap (homepage world map) are npm packages, copied into `_site/fonts` and `_site/vendor` by `.eleventy.js`. Only Decap CMS itself loads from unpkg, on the admin page alone.
 - Domain and email at Namecheap.
