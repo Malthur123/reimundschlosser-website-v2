@@ -31,6 +31,7 @@ Reimund Schlosser's personal website: a professional portfolio and blog, not a p
 - Pages: `src/index.njk` (About/home), `src/portfolio.njk` + `src/portfolio/*.njk` (9 projects), `src/blog/` (posts in `src/blog/posts/*.md`, edited via the CMS), `src/contact.njk`.
 - Layouts in `src/_includes/layouts/`, partials (nav, footer, project components) in `src/_includes/partials/`.
 - Site-wide data (nav, footer role, location) in `src/_data/site.json`.
+- Hidden development plan "My North Star" at `/north-star/` (`src/north-star.njk`, standalone layout, noindex, not in the menu). All its text is in `src/_data/northStar.js`; Reimund updates it quarterly through Claude (level 3: Claude drafts, he reviews). "Download PDF" uses the print stylesheet in `src/css/north-star.css` (one A4 landscape page per section).
 
 ## Commands
 
