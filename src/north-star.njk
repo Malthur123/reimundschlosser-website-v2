@@ -1,0 +1,295 @@
+---
+layout: layouts/standalone.njk
+title: My North Star — Reimund Schlosser
+description: "Reimund Schlosser's development plan: where I am, where I am going, and how you can help me get there."
+permalink: /north-star/
+noindex: true
+eleventyExcludeFromCollections: true
+css:
+  - /css/north-star.css
+scripts:
+  - /js/north-star.js
+---
+{#- Hidden (unlisted) development plan page. Not linked from the site menu and marked noindex
+    (here and via an X-Robots-Tag header in netlify.toml). All text lives in src/_data/northStar.js. -#}
+{%- set ns = northStar -%}
+{%- set starPath = "M5 0C5.4 3 7 4.6 10 5C7 5.4 5.4 7 5 10C4.6 7 3 5.4 0 5C3 4.6 4.6 3 5 0Z" -%}
+{%- set bigStarPath = "M50 0C53 34 66 47 100 50C66 53 53 66 50 100C47 66 34 53 0 50C34 47 47 34 50 0Z" -%}
+{%- set total = 12 -%}
+{%- macro label(n, extra) -%}
+<div class="ns-label"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="{{ starPath }}"/></svg>{{ "0" if n < 10 }}{{ n }} / {{ total }}{% if extra %} · {{ extra }}{% endif %}</div>
+{%- endmacro -%}
+
+<header class="ns-top" data-topbar>
+  <div class="ns-top-inner">
+    <a class="ns-brand" href="#top"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="{{ starPath }}"/></svg>My North Star</a>
+    <div class="ns-counter" aria-hidden="true"><span class="ns-counter-num" data-sec-num>00</span><span>/ {{ total }}</span><span class="ns-counter-name" data-sec-name></span></div>
+    <button class="ns-pill" type="button" data-print>Download PDF</button>
+  </div>
+  <div class="ns-progress"><div data-progress></div></div>
+</header>
+
+<main>
+
+<!-- 0 HERO -->
+<section id="top" class="ns-hero" data-section="0" data-name="My North Star">
+  <div class="ns-aurora ns-aurora-hero"></div>
+  <div class="ns-hero-inner">
+    <div class="ns-hero-star">
+      <div class="ns-hero-star-glow"></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="{{ bigStarPath }}"/></svg>
+    </div>
+    <h1>{{ ns.hero.title }}</h1>
+    <div class="ns-hero-meta">
+      <p class="ns-mono">Development Plan · Reimund Schlosser · {{ ns.date }}</p>
+      <p class="ns-tagline">{{ ns.hero.tagline }}</p>
+    </div>
+    <div class="ns-hero-line"></div>
+  </div>
+</section>
+
+<!-- 1 INTRO -->
+<section id="intro" class="ns-section" data-section="1" data-name="Hi, I am Reimund!">
+  <div class="ns-wrap ns-intro">
+    <div class="ns-portrait-wrap">
+      <div class="ns-aurora ns-aurora-portrait"></div>
+      <div class="ns-portrait" style="background-image:url('/images/portrait.jpg')" role="img" aria-label="Portrait of Reimund Schlosser"></div>
+    </div>
+    <div class="ns-stack">
+      {{ label(1) }}
+      <h2>{{ ns.intro.heading }}</h2>
+      <div class="ns-body">
+        {%- for p in ns.intro.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      <div class="ns-dream">
+        <p>{{ ns.intro.dreamLead }}</p>
+        <p class="ns-serif-quote">{{ ns.intro.dreamQuote }}</p>
+        <p>{{ ns.intro.dreamEnd }}</p>
+      </div>
+      <p class="ns-outside"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="{{ starPath }}"/></svg><span>{{ ns.intro.outside }}</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 VALUES -->
+<section id="values" class="ns-section" data-section="2" data-name="Core Values">
+  <div class="ns-wrap ns-stack-lg">
+    <div class="ns-stack">
+      {{ label(2) }}
+      <h2>My Core Values</h2>
+    </div>
+    <div class="ns-values">
+      {%- for v in ns.values %}
+      <article class="ns-value ns-c-{{ ['gold','coral','violet','rose'][loop.index0] }}">
+        <svg class="ns-icon" viewBox="0 0 44 44" aria-hidden="true">
+          {%- if v.icon == "speech" %}<path d="M8 6H36A4 4 0 0 1 40 10V28A4 4 0 0 1 36 32H18L10 39V32H8A4 4 0 0 1 4 28V10A4 4 0 0 1 8 6Z"/><path d="M13 19H31"/>
+          {%- elif v.icon == "flag" %}<path d="M3 39L17 17L24 27L29 20L41 39Z"/><path d="M29 20V4"/><path d="M29 5H38L35 8.5L38 12H29"/>
+          {%- elif v.icon == "heart" %}<path d="M22 38C22 38 5 28 5 16A8.5 8.5 0 0 1 22 12A8.5 8.5 0 0 1 39 16C39 28 22 38 22 38Z"/>
+          {%- else %}<circle cx="22" cy="7" r="3"/><path d="M20.5 9.5L10 39"/><path d="M23.5 9.5L34 39"/><path d="M13 30C18 33 26 33 31 30"/>{% endif %}
+        </svg>
+        <h3>{{ v.name }}</h3>
+        <p class="ns-stance">{{ v.stance }}</p>
+        <p class="ns-value-text">{{ v.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3 JOURNEY -->
+<section id="journey" class="ns-section" data-section="3" data-name="The Journey">
+  <div class="ns-aurora ns-aurora-journey"></div>
+  <div class="ns-wrap ns-stack-xl">
+    <div class="ns-stack">
+      {{ label(3) }}
+      <h2>The Journey So Far</h2>
+    </div>
+    <div class="ns-numbers">
+      {%- for n in ns.journey.numbers %}
+      <div class="ns-number{% if n.accent %} is-accent{% endif %}"><span class="ns-number-value">{{ n.value }}</span><span class="ns-number-label">{{ n.label }}</span></div>
+      {%- endfor %}
+    </div>
+    <ol class="ns-timeline">
+      {%- for c in ns.journey.chapters %}
+      <li class="ns-chapter{% if c.current %} is-current{% endif %}">
+        <span class="ns-chapter-dot"></span>
+        <span class="ns-chapter-num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+        <h3>{{ c.company }}</h3>
+        <span class="ns-chapter-role">{{ c.role }}</span>
+        <p>{{ c.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- 4 READY -->
+<section id="ready" class="ns-section" data-section="4" data-name="Ready for the Next Step">
+  <div class="ns-wrap ns-stack-lg">
+    <div class="ns-stack">
+      {{ label(4) }}
+      <h2>Ready for the Next Step</h2>
+      <p class="ns-subtitle">{{ ns.ready.subtitle }}</p>
+    </div>
+    <div class="ns-cards">
+      {%- for h in ns.ready.highlights %}
+      <article class="ns-card{% if h.figure %} has-figure ns-c-{{ h.glow }}{% else %} is-plain{% endif %}">
+        {%- if h.figure %}<div class="ns-card-glow"></div>
+        <span class="ns-figure"><span>{{ h.figure }}</span>{% if h.figureNote %}<span class="ns-figure-note">{{ h.figureNote }}</span>{% endif %}</span>{% endif %}
+        <h3>{{ h.title }}</h3>
+        <p>{{ h.text | safe }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="ns-next-level">
+      <h3>{{ ns.ready.nextLevelTitle }}</h3>
+      <div class="ns-chips">
+        {%- for n in ns.ready.nextLevel %}
+        <a class="ns-chip ns-c-{{ n.colour }}" href="#{{ n.target }}"><span class="ns-dot"></span>{{ n.label }}</a>
+        {%- endfor %}
+      </div>
+      <div class="ns-down-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ROADMAP -->
+<section id="roadmap" class="ns-section" data-section="5" data-name="The Roadmap">
+  <div class="ns-aurora ns-aurora-roadmap"></div>
+  <div class="ns-wrap ns-stack-lg">
+    <div class="ns-stack">
+      {{ label(5) }}
+      <h2>The Roadmap</h2>
+    </div>
+    <svg class="ns-roadmap-svg" viewBox="0 0 1200 380" aria-hidden="true">
+      <defs><radialGradient id="nsGlow"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".9"/><stop offset=".35" stop-color="#f2a36a" stop-opacity=".35"/><stop offset="1" stop-color="#ae5ea8" stop-opacity="0"/></radialGradient></defs>
+      <g stroke="rgba(243,237,228,.16)" stroke-width="1" stroke-dasharray="2 6"><line x1="20" y1="320" x2="20" y2="380"/><line x1="320" y1="230" x2="320" y2="380"/><line x1="620" y1="140" x2="620" y2="380"/><line x1="920" y1="50" x2="920" y2="380"/></g>
+      <path d="M20 320L320 230L620 140L920 50" fill="none" stroke="#ffd5a4" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="920" cy="50" r="120" fill="url(#nsGlow)"/>
+      <circle cx="20" cy="320" r="7" fill="#f3ece2"/><circle cx="20" cy="320" r="16" fill="none" stroke="rgba(243,237,228,.3)"/>
+      <circle cx="320" cy="230" r="6" fill="#f3ece2"/><circle cx="620" cy="140" r="6" fill="#f3ece2"/>
+      <path d="M920 14C922 40 930 48 956 50C930 52 922 60 920 86C918 60 910 52 884 50C910 48 918 40 920 14Z" fill="#fff8ea"/>
+    </svg>
+    <ol class="ns-roadmap">
+      {%- for r in ns.roadmap %}
+      <li class="ns-stop{% if r.star %} is-star{% endif %}{% if loop.first %} is-now{% endif %}">
+        <span class="ns-stop-marker">{% if r.star %}<svg viewBox="0 0 100 100" aria-hidden="true"><path d="{{ bigStarPath }}"/></svg>{% endif %}</span>
+        <span class="ns-stop-when">{{ r.when }}</span>
+        <h3>{{ r.role }}</h3>
+        {%- if r.text %}<p>{{ r.text }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- 6–9 PILLARS -->
+{%- for p in ns.pillars %}
+<section id="{{ p.id }}" class="ns-section ns-pillar ns-c-{{ p.colour }}" data-section="{{ 5 + p.number }}" data-name="Pillar {{ p.number }} · {{ p.title }}">
+  <div class="ns-aurora ns-aurora-pillar"></div>
+  <div class="ns-wrap ns-stack-lg">
+    <div class="ns-pillar-top">
+      {{ label(5 + p.number) }}
+      <div class="ns-pillar-steps" aria-hidden="true">{% for i in range(1, 5) %}<span{% if i == p.number %} class="is-on"{% endif %}></span>{% endfor %}</div>
+    </div>
+    <div class="ns-stack-sm">
+      <span class="ns-mono ns-accent">Pillar {{ p.number }}{% if p.spike %} · My spike{% endif %}</span>
+      <h2>{{ p.title }}</h2>
+    </div>
+    <div class="ns-why">
+      <span class="ns-mono">Why</span>
+      <p>{{ p.why }}</p>
+    </div>
+    <div class="ns-pillar-grid">
+      <div class="ns-box">
+        <span class="ns-mono ns-accent">Done</span>
+        <ul class="ns-list is-done">{% for d in p.done %}<li>{{ d }}</li>{% endfor %}</ul>
+      </div>
+      <div class="ns-box">
+        <span class="ns-mono ns-accent">Next 6 months</span>
+        <ul class="ns-list is-next">{% for d in p.next %}<li>{{ d }}</li>{% endfor %}</ul>
+      </div>
+      <div class="ns-box is-measure">
+        <span class="ns-mono ns-accent">How we will know</span>
+        <ul class="ns-list is-measure">{% for d in p.measures %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="{{ starPath }}"/></svg><span>{{ d }}</span></li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="ns-resource">
+      <span class="ns-mono">Resource</span>
+      <span>{{ p.resource.author }}, <em>{{ p.resource.title }}</em></span>
+    </div>
+  </div>
+</section>
+{%- endfor %}
+
+<!-- 10 GLOBAL HORIZON -->
+<section id="horizon" class="ns-section ns-horizon" data-section="10" data-name="Global Horizon">
+  <div class="ns-aurora ns-aurora-horizon"></div>
+  <svg class="ns-skyline" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V132H70V118H96V128H140V96H160V80H176V96H210V112H260V70H276V44H284V70H300V104H352V122H400V88H440V60L462 18L484 60V88H520V108H580V76H604V96H650V120H700V84H730V64H748V84H780V110H840V92H880V128H930V100H970V116H1030V90H1060V124H1120V136H1200V160" fill="none" stroke="rgba(249,190,120,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+  <div class="ns-wrap ns-stack-xl">
+    <div class="ns-stack-md">
+      {{ label(10, "Global Horizon") }}
+      <blockquote class="ns-horizon-quote">{{ ns.horizon.quote }}</blockquote>
+    </div>
+    <div class="ns-stack-md">
+      <h3 class="ns-mono ns-accent">Why</h3>
+      <div class="ns-reasons">
+        {%- for w in ns.horizon.why %}
+        <div class="ns-reason"><strong>{{ w.title }}</strong><span>{{ w.text }}</span></div>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="ns-stack-md">
+      <h3 class="ns-mono ns-accent">How</h3>
+      <div class="ns-stages">
+        {%- for h in ns.horizon.how %}
+        <div class="ns-stage{% if h.star %} is-star{% endif %}{% if loop.first %} is-now{% endif %}">
+          <div class="ns-stage-head">{% if h.star %}<svg viewBox="0 0 10 10" aria-hidden="true"><path d="{{ starPath }}"/></svg>{% else %}<span class="ns-stage-dot"></span>{% endif %}<span>{{ h.stage }}:</span></div>
+          {%- if h.items.length > 1 %}
+          <ul>{% for i in h.items %}<li>{{ i }}</li>{% endfor %}</ul>
+          {%- else %}
+          <p>{{ h.items[0] }}</p>
+          {%- endif %}
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 HELP -->
+<section id="help" class="ns-section" data-section="11" data-name="How You Can Help">
+  <div class="ns-wrap ns-stack-lg">
+    <div class="ns-stack">
+      {{ label(11) }}
+      <h2>How You Can Help</h2>
+    </div>
+    <div class="ns-help">
+      {%- for h in ns.help %}
+      <article class="ns-help-card ns-c-{{ h.colour }}">
+        <span class="ns-help-icon"><span></span></span>
+        <h3>{{ h.who }}</h3>
+        <p>{{ h.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 12 KEEPING IT ALIVE -->
+<section id="alive" class="ns-section ns-alive" data-section="12" data-name="Keeping It Alive">
+  <div class="ns-aurora ns-aurora-alive"></div>
+  <div class="ns-alive-inner">
+    <svg class="ns-alive-star" viewBox="0 0 100 100" aria-hidden="true"><path d="{{ bigStarPath }}"/></svg>
+    <span class="ns-mono">{{ total }} / {{ total }}</span>
+    <h2>Keeping It Alive</h2>
+    <p class="ns-alive-text">{{ ns.alive.text }}</p>
+    <p class="ns-mono">{{ ns.version }} · {{ ns.date }} · Next review: {{ ns.nextReview }}</p>
+    <div class="ns-alive-actions">
+      <button class="ns-btn" type="button" data-print>Download PDF</button>
+      <a class="ns-pill" href="/">Visit reimundschlosser.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
