@@ -12,6 +12,7 @@
 .tile .ph { aspect-ratio: 16 / 10; position: relative; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; border-bottom: 1px solid var(--line); }
 .tile .ph .num { font: 600 clamp(56px, 6vw, 80px)/1 var(--sans); letter-spacing: -0.06em; color: rgba(243, 237, 228, .18); }
 .tile .ph-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .ph[style*="background-image"], .tile .ph:has(.ph-img) { border-bottom: none; }
 .tile h3 { font-size: 21px; line-height: 1.2; letter-spacing: -0.025em; padding: 24px 26px 10px; }
 .tile .more { margin-top: auto; padding: 8px 26px 26px; display: block; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 
