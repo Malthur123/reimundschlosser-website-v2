@@ -1,46 +1,42 @@
-/* Blog — design deferred to build phase (see design spec Section 8 for guidance).
-   List reuses portfolio's .tile look; load /css/portfolio.css alongside this file. */
+/* Blog — "North Star" (v3). The list reuses portfolio's .tile look; load /css/portfolio.css alongside this file. */
 
-/* tile list context (blog/index.njk) — matches .tile h3 / .tile .more padding */
-.post-date { color: var(--sun); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding: 18px 22px 0; display: block; }
+/* tile list context (blog/index.njk) */
+.post-date { display: block; padding: 24px 26px 0; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.post-date + h3 { padding-top: 10px; }
 
-/* detail page context (layouts/post.njk) — sits directly under h1, no card padding */
-.post-meta { color: var(--sun); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; display: block; margin-top: 4px; }
+/* detail page context (layouts/post.njk) — sits directly under h1 */
+.post-meta { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.post-meta::before { content: ""; width: 10px; height: 10px; background: var(--gold); -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
 
-.post-banner { border-radius: var(--radius); height: 320px; margin: 34px 0; background-size: cover; background-position: center; background-color: var(--surface-2); }
-.post-content { max-width: 70ch; margin: 0 auto; font-size: 1.05rem; }
-.post-content p { margin-bottom: 1.2em; color: var(--ink); }
+.post-banner { border-radius: var(--radius); aspect-ratio: 21 / 9; margin: 48px 0 16px; background-size: cover; background-position: center; background-color: var(--surface-2); border: 1px solid var(--line); }
+.post-content { max-width: 68ch; margin: 32px auto 0; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.7; }
+.post-content p { margin-bottom: 1.25em; color: var(--ink-soft); }
 
-/* markdown body content — headings, lists, blockquotes aren't used anywhere
-   else on the site, so they need their own rules; the global reset (tokens.css
-   `* { margin:0; padding:0 }`) strips the browser's default list indentation. */
-.post-content h2, .post-content h3, .post-content h4 {
-  font-family: 'Sora', sans-serif; color: var(--ink); font-weight: 700; line-height: 1.3;
-  margin: 1.8em 0 .6em;
-}
+/* markdown body content: the global reset strips default margins and list indentation */
+.post-content h2, .post-content h3, .post-content h4 { color: var(--ink); line-height: 1.15; margin: 2em 0 .6em; }
 .post-content h2:first-child, .post-content h3:first-child, .post-content h4:first-child { margin-top: 0; }
-.post-content h2 { font-size: 1.5rem; }
-.post-content h3 { font-size: 1.25rem; }
-.post-content h4 { font-size: 1.12rem; }
+.post-content h2 { font-size: clamp(28px, 3vw, 36px); letter-spacing: -0.035em; }
+.post-content h3 { font-size: clamp(22px, 2.2vw, 26px); letter-spacing: -0.025em; }
+.post-content h4 { font-size: 19px; letter-spacing: -0.015em; }
 
-.post-content ul, .post-content ol { margin: 0 0 1.2em; padding-left: 1.4em; color: var(--ink); }
+.post-content ul, .post-content ol { margin: 0 0 1.25em; padding-left: 1.4em; color: var(--ink-soft); }
 .post-content ul { list-style: disc; }
 .post-content ol { list-style: decimal; }
 .post-content li { margin-bottom: .6em; }
+.post-content li::marker { color: var(--gold); }
 .post-content li:last-child { margin-bottom: 0; }
 .post-content li > p { margin-bottom: .4em; }
 .post-content li > ul, .post-content li > ol { margin-top: .6em; }
 
-.post-content blockquote {
-  margin: 1.6em 0; padding: .2em 0 .2em 1.2em; border-left: 3px solid var(--teal);
-  color: var(--muted); font-style: italic;
-}
-.post-content blockquote p { margin-bottom: .5em; }
+.post-content blockquote { position: relative; margin: 2em 0; padding: .2em 0 .2em 1.4em; }
+.post-content blockquote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--gold), var(--coral), var(--violet)); }
+.post-content blockquote p { font: italic 400 clamp(24px, 2.6vw, 30px)/1.25 var(--serif); color: var(--peach); margin-bottom: .5em; }
 .post-content blockquote p:last-child { margin-bottom: 0; }
 
-.post-content strong { color: var(--ink); font-weight: 700; }
-.post-content a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
-.post-content a:hover { color: var(--sun); }
-.post-content img { max-width: 100%; border-radius: var(--radius); margin: 1.2em 0; display: block; }
+.post-content strong { color: var(--ink); font-weight: 600; }
+.post-content a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(249, 190, 120, .4); text-underline-offset: 3px; }
+.post-content a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.post-content img { max-width: 100%; border-radius: var(--radius-sm); margin: 1.4em 0; display: block; border: 1px solid var(--line); }
+.post-content hr { border: none; height: 1px; background: var(--line-strong); margin: 2.5em 0; }
 
-.post-back { text-align: center; margin-bottom: 64px; }
+.post-back { text-align: center; margin-bottom: 72px; }

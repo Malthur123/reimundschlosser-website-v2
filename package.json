@@ -2,14 +2,20 @@
   "name": "reimundschlosser-v2",
   "version": "1.0.0",
   "private": true,
-  "description": "reimundschlosser.com — personal site, Eleventy + Decap CMS + Netlify",
+  "description": "reimundschlosser.com — personal site, Eleventy 3 + Decap CMS + Netlify",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
     "debug": "DEBUG=Eleventy* eleventy"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1",
-    "sharp": "^0.35.3"
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "jsvectormap": "^1.7.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
