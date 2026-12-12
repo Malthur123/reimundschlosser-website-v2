@@ -25,7 +25,8 @@ The blog editor at `/admin` signs in with your GitHub account. This replaces the
 1. **Create a GitHub OAuth app.** On GitHub: Settings → Developer settings → OAuth Apps → New OAuth App (direct link: https://github.com/settings/developers).
    - Application name: `reimundschlosser.com CMS`
    - Homepage URL: `https://reimundschlosser.com`
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
+   - Redirect URI (called "Authorization callback URL" on older versions of the form): `https://api.netlify.com/auth/done`
+   - Leave "Allow wildcard matching" and "Enable Device Flow" unticked. Untick "Expire user access tokens": the CMS sign-in does not renew expiring tokens, so you would be logged out after 8 hours.
    - Click *Register application*, then *Generate a new client secret*. Keep the Client ID and the secret open.
 2. **Add it to Netlify.** In the Netlify project: Project configuration → Security → OAuth (direct link: https://app.netlify.com/projects/reimundschlosserv2/configuration/security#oauth). Under *Authentication providers*, click *Install provider* → GitHub. Paste the Client ID and the secret, and save.
 3. **Sign in.** Go to `https://reimundschlosser.com/admin/` and click *Login with GitHub*.
