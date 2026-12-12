@@ -39,7 +39,8 @@ scripts:
       <div class="ns-hero-star-glow"></div>
       <svg viewBox="0 0 100 100" aria-hidden="true"><path d="{{ bigStarPath }}"/></svg>
     </div>
-    <h1>{{ ns.hero.title }}</h1>
+    {#- Small gap between "r" and "t" in "North" (agreed on the canvas): the "r" gets slightly looser letter-spacing -#}
+    <h1>{{ ns.hero.title | replace("North", 'No<span class="ns-kern-rt">r</span>th') | safe }}</h1>
     <div class="ns-hero-meta">
       <p class="ns-mono">Development Plan · Reimund Schlosser · {{ ns.date }}</p>
       <p class="ns-tagline">{{ ns.hero.tagline }}</p>

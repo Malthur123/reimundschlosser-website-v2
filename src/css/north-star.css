@@ -63,6 +63,7 @@ main { overflow-x: clip; }
 .ns-hero-star-glow { position: absolute; inset: -120%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 220, 170, .55), transparent); }
 .ns-hero-star svg { position: relative; width: 100%; height: 100%; fill: #fbf3e4; }
 .ns-hero h1 { margin: 0; font-size: clamp(64px, 13vw, 208px); line-height: .88; letter-spacing: -0.055em; }
+.ns-hero h1 .ns-kern-rt { letter-spacing: -0.051em; } /* clean r–t join in "North" */
 .ns-hero-meta { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .ns-hero-meta .ns-mono { font-size: clamp(11px, 1vw, 13px); color: #bdb5ad; }
 .ns-tagline { max-width: 34ch; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.45; color: #d9d1c6; text-wrap: balance; }
