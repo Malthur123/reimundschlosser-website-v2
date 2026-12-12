@@ -1,8 +1,14 @@
+# Login: "Sign in with GitHub" via Netlify's built-in OAuth provider.
+# Replaces Git Gateway + Netlify Identity (Git Gateway is deprecated by Netlify).
+# One-time setup (see README.md, "CMS login"): a GitHub OAuth app, with its
+# Client ID and Secret added in Netlify under Access & security > OAuth.
 backend:
-  name: git-gateway
+  name: github
+  repo: Malthur123/reimundschlosser-website-v2
   branch: main
+  base_url: https://api.netlify.com
+  site_domain: reimundschlosser.com
 
-# Netlify Identity + Git Gateway must be enabled on the Netlify site before this works.
 site_url: https://reimundschlosser.com
 media_folder: "src/images/uploads"
 public_folder: "/images/uploads"

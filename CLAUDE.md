@@ -1,48 +1,37 @@
-# reimundschlosser.com v2
+# reimundschlosser.com
 
-Rebuild of Reimund Schlosser's personal website. Reimund works in HR (Global People & Culture Business Partner) — the site is a personal/professional portfolio, not a product marketing site.
+Reimund Schlosser's personal website: a professional portfolio and blog, not a product marketing site. Reimund is an HR Business Partner (EMEA) based in London. The repo is still named `reimundschlosser-website-v2` (renaming would mean re-linking Netlify); the current version of the site is **v3**.
+
+## Working rules
+
+- **Never commit to `main` directly.** Work on a branch (currently `v3`), push it, and let Reimund review the Netlify deploy preview. Merge only with his explicit OK. Netlify publishes every commit to `main` straight to the live site.
+- **Copy belongs to Reimund.** Homepage, About and blog text are written by him (Claude gives feedback only). Do not rewrite editorial copy while doing design or technical work. Portfolio pages may be drafted by Claude, then reviewed closely by him.
+- British English everywhere.
 
 ## Tech stack
 
-- **Eleventy (11ty)** — static site generator
-- **Decap CMS** at `/admin` — content editing (portfolio projects, blog posts) for a non-technical editor
-- **Netlify** — hosting, build, and Netlify Forms for the contact form (`data-netlify="true"` + honeypot, submits to hey@reimundschlosser.com)
-- **GitHub** — source control, connected to Netlify for deploys
-- Google Fonts (or self-hosted): **Sora** (400/600/700, display) + **Lato** (400/700, body)
-- jsVectorMap for the homepage world map
-
-Nothing has been scaffolded yet — this is a pre-build project. Do not start implementation unless explicitly asked.
+- **Eleventy 3** (`.eleventy.js`, CommonJS) builds `src/` into `_site/`. Node 24 on Netlify (`netlify.toml`), Node 22+ locally.
+- **Decap CMS 3** at `/admin` for blog posts. Login is **"Sign in with GitHub"** through Netlify's OAuth provider (`backend: github` in `src/admin/config.yml`; Netlify: Project configuration → Security → OAuth). Git Gateway and Netlify Identity are no longer used. Setup steps are in `README.md`.
+- **Netlify:** hosting, builds, deploy previews, Netlify Forms for the contact form (`data-netlify="true"` plus honeypot, sends to hey@reimundschlosser.com).
+- **Self-hosted assets, no CDNs:** fonts (Geist, Geist Mono, Instrument Serif via `@fontsource`) and jsVectorMap (homepage world map) are npm packages, copied into `_site/fonts` and `_site/vendor` by `.eleventy.js`. Only Decap CMS itself loads from unpkg, on the admin page alone.
+- Domain and email at Namecheap.
 
 ## Design source of truth
 
-- **[design/design-spec-FINAL-deep-current-warm.md](design/design-spec-FINAL-deep-current-warm.md)** — the full, final design spec. Read this before any styling or layout work.
-- Reference HTML mockups (static, standalone, with base64-embedded placeholder images — large files):
-  - [design/homepage-v7.html](design/homepage-v7.html) — **authoritative** mockup
-  - [design/portfolio-v1.html](design/portfolio-v1.html)
-  - [design/contact-v1.html](design/contact-v1.html)
+**[design/design-spec-v3-north-star.md](design/design-spec-v3-north-star.md)**: read this before any styling work. It matches Reimund's development plan "My North Star".
 
-The spec is the primary reference; the mockups show the spec applied and should match it exactly (same CSS custom properties, same structure). If a discrepancy ever appears between the spec and a mockup, flag it rather than picking one silently — the spec is FINAL but the mockups are the working proof.
+- All styling uses the tokens in `src/css/tokens.css`. No ad hoc colours.
+- Gold (`--gold`) is the primary accent; coral, rose and violet support it.
+- Geist for text, Instrument Serif Italic for one accent per h1 (`.glow`) and serif accents, Geist Mono for labels.
+- Respect `prefers-reduced-motion` for all ambient and hover animation.
+- The v2 design ("Deep Current, Warm") and its mockups are archived in `design/archive-v2/` for reference only.
 
-## Styling rule
+## Structure
 
-**All styling must use the design spec's CSS custom property tokens exactly — no ad hoc colors, no deviating from the palette.**
+- Pages: `src/index.njk` (About/home), `src/portfolio.njk` + `src/portfolio/*.njk` (9 projects), `src/blog/` (posts in `src/blog/posts/*.md`, edited via the CMS), `src/contact.njk`.
+- Layouts in `src/_includes/layouts/`, partials (nav, footer, project components) in `src/_includes/partials/`.
+- Site-wide data (nav, footer role, location) in `src/_data/site.json`.
 
-```css
---bg: #10222E        /* page background */
---surface: #173040    /* cards, panels, form card */
---surface-2: #1D3B4E  /* elevated surfaces, gradients */
---ink: #F4F1E8        /* body text */
---muted: #A3B8C2      /* secondary text */
---teal: #3FE0C5       /* primary accent — the workhorse */
---coral: #FF8E7A      /* warm secondary accent */
---sun: #FFD08A        /* tertiary accent */
-```
+## Commands
 
-- No pure black/white anywhere.
-- Teal is the primary/workhorse accent; coral and sun are supporting only.
-- Gradient text (teal→sun) is reserved for exactly one hero phrase and one word in each page h1 — don't apply it more broadly.
-- Pill radius `999px` for buttons/chips, `20px` (`--radius`) for cards/panels.
-- Display font (Sora) for headings/brand; body font (Lato) everywhere else, line-height ~1.7.
-- Respect `prefers-reduced-motion` for all ambient/hover animation.
-
-When building components, pull exact values (border colors like `rgba(63,224,197,.14)`, shadow/glow treatments, hover states) from the spec and mockups rather than approximating — the spec's Sections 2–4 and the mockup `<style>` blocks are the canonical definitions.
+- `npm install`, then `npm start` (local server with live reload) or `npm run build`.

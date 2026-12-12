@@ -19,21 +19,21 @@
       zoomOnScroll: false,
       draggable: false,
       regionStyle: {
-        initial: { fill: 'rgba(163,184,194,0.16)', stroke: 'rgba(16,34,46,0.9)', strokeWidth: 0.4 },
-        hover: { fill: 'rgba(163,184,194,0.3)', cursor: 'default' }
+        initial: { fill: 'rgba(243,237,228,0.08)', stroke: 'rgba(11,16,32,0.9)', strokeWidth: 0.4 },
+        hover: { fill: 'rgba(243,237,228,0.16)', cursor: 'default' }
       },
       series: {
         regions: [{
           attribute: 'fill',
-          scale: { eu: '#3fe0c5', am: '#ff8e7a', ap: '#ffd08a' },
+          scale: { eu: '#f9be78', am: '#ffa08d', ap: '#c8aefa' },
           values: values
         }]
       },
       // Hong Kong isn't a separate region on the world map, so it gets a marker
       markers: [{ name: 'Hong Kong', coords: [22.32, 114.17] }],
       markerStyle: {
-        initial: { fill: '#ffd08a', stroke: '#10222e', strokeWidth: 1.5, r: 5 },
-        hover: { fill: '#ffdca8', r: 6 }
+        initial: { fill: '#c8aefa', stroke: '#0b1020', strokeWidth: 1.5, r: 5 },
+        hover: { fill: '#e0d0ff', r: 6 }
       },
       onRegionTooltipShow: function (event, tooltip, code) {
         // only show tooltips for highlighted countries to keep it calm
